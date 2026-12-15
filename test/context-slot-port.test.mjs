@@ -50,3 +50,21 @@ test("every slot's consumer port is a string, so a parent can hand the slot down
     }
   }
 });
+
+test("declares exactly these context slots, field for field", () => {
+  // The declaration is what core's loader reads to inject the context step and what the host reads to
+  // draw it: `selectionMode` decides whether a person is asked or the run preselects (autonomous
+  // preselects, interactive waits), `resolutionMode`, the bounds and the accepted artifact types decide
+  // what the screen offers and how many picks it takes. Written out literally, so a change of any
+  // field of the slot fails this test.
+  assert.deepEqual(slots, [
+    {
+      slotId: "ideaContext",
+      acceptedArtifactExtensions: ["@cinatra-ai/brand-voice-artifact"],
+      selectionMode: "interactive",
+      resolutionMode: "accumulate",
+      minItems: 0,
+      maxItems: 5,
+    },
+  ]);
+});
